@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Nidaa Pro is free · أين يكون نداء Pro مجانًا | Eagle Eye USA</title>
+<meta name="description" content="Nidaa Pro is free for US users who install Nidaa before March 11, 2027, and forever free in these countries.">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../style.css?v=20261107">
+<style>
+  /* Rev P125: opened from the app's "See where Pro is free" link. */
+  .free { max-width: 640px; }
+  .free .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 4px 16px rgba(0,0,0,.18); margin-top: 8px; }
+  .free .card { border: 1.5px solid #e8c766; border-radius: 16px; padding: 16px 18px; margin: 18px 0; }
+  .free .ar { direction: rtl; text-align: right; font-size: 1.05rem; line-height: 1.7; }
+  .free ul.countries { list-style: none; padding: 0; margin: 10px 0 0; }
+  .free ul.countries li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(127,127,127,.25); }
+  .free ul.countries li:first-child { border-top: 0; }
+  .free ul.countries .name-ar { direction: rtl; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img class="logo" src="../img/logo.png" alt="Eagle Eye USA logo" width="52" height="52"><span class="name">EAGLE EYE <span class="usa">USA</span></span></a>
+    <nav>
+      <a href="../">Nidaa <span lang="ar" dir="rtl">نداء الصلاة</span>: Prayer Times &amp; Alarm</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap free">
+  <img class="icon" src="icon.png" alt="Nidaa app icon" width="96" height="96">
+  <h1>Where Nidaa Pro is free</h1>
+  <p class="ar" lang="ar"><strong>أين يكون نداء Pro مجانًا</strong></p>
+
+  <div class="card">
+    <h2>United States: early users</h2>
+    <p>Nidaa Pro is free forever for everyone in the US who installs Nidaa before <strong>March 11, 2027</strong>.</p>
+    <p class="ar" lang="ar">نداء Pro مجاني للأبد لكل من في الولايات المتحدة يثبّت نداء قبل <strong>11 مارس 2027</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Forever free in these countries</h2>
+    <p class="ar" lang="ar">مجاني إلى الأبد في هذه البلدان</p>
+    <ul class="countries" id="countries"></ul>
+  </div>
+
+  <p class="muted">Pro is free by the country of your App Store or Google Play account, not where you are. Open Nidaa once and Pro turns on by itself.</p>
+  <p class="muted ar" lang="ar">يُحدَّد ذلك حسب بلد حسابك في App Store أو Google Play، لا حسب مكانك. افتح نداء مرة واحدة فيُفعَّل Pro تلقائيًا.</p>
+  <p class="muted">Everywhere else, Pro is a one-time purchase in the app. Everything in Nidaa today stays free.</p>
+  <p class="muted ar" lang="ar">وفي غير ذلك، يُشترى Pro مرة واحدة داخل التطبيق. كل ما في نداء اليوم يبقى مجانيًا.</p>
+  <p class="muted"><a href="./?stay">Get Nidaa</a> · Questions? <a href="../support.html">Support</a> · <a href="mailto:magoodsupport@gmail.com">magoodsupport@gmail.com</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Eagle Eye USA, LLC · Ref <span class="ref">7707714</span></span>
+    <span><a href="https://eagleeyeusa.com">eagleeyeusa.com</a></span>
+  </div>
+</footer>
+<script>
+  // The list comes live from pro_free_countries.json (the same file the apps read), so adding a country there
+  // updates this page too. If it can't be read, this built-in copy is shown (keep it the same as the apps' list).
+  var BUILT_IN = ["EG", "LY", "YE", "IQ", "SY", "PK", "BD", "TR", "SO", "ID", "FJ"];
+  // The apps' own names; any other code gets the browser's name.
+  var NAMES = {
+    EG: ["Egypt", "مصر"], LY: ["Libya", "ليبيا"], YE: ["Yemen", "اليمن"], IQ: ["Iraq", "العراق"],
+    SY: ["Syria", "سوريا"], PK: ["Pakistan", "باكستان"], BD: ["Bangladesh", "بنغلاديش"], TR: ["Turkey", "تركيا"],
+    SO: ["Somalia", "الصومال"], ID: ["Indonesia", "إندونيسيا"], FJ: ["Fiji", "فيجي"]
+  };
+  function name(code) {
+    if (NAMES[code]) return NAMES[code];
+    try {
+      return [new Intl.DisplayNames(["en"], { type: "region" }).of(code), new Intl.DisplayNames(["ar"], { type: "region" }).of(code)];
+    } catch (e) { return [code, code]; }
+  }
+  function show(list) {
+    var ul = document.getElementById("countries");
+    ul.textContent = "";
+    list.forEach(function (code) {
+      var n = name(code), li = document.createElement("li"), en = document.createElement("span"), ar = document.createElement("span");
+      en.textContent = n[0];
+      ar.textContent = n[1];
+      ar.className = "name-ar";
+      ar.lang = "ar";
+      li.appendChild(en);
+      li.appendChild(ar);
+      ul.appendChild(li);
+    });
+  }
+  show(BUILT_IN);
+  fetch("pro_free_countries.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var list = j && Array.isArray(j.free) ? j.free.filter(function (c) { return /^[A-Za-z]{2}$/.test(c); }).map(function (c) { return c.toUpperCase(); }) : null;
+      if (list && list.length) show(list);
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
