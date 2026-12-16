@@ -55,19 +55,24 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 Eagle Eye USA, LLC · Ref <span class="ref">7707715</span></span>
+    <span>© 2026 Eagle Eye USA, LLC · Ref <span class="ref">7707716</span></span>
     <span><a href="https://eagleeyeusa.com">eagleeyeusa.com</a></span>
   </div>
 </footer>
 <script>
   // The list comes live from pro_free_countries.json (the same file the apps read), so adding a country there
   // updates this page too. If it can't be read, this built-in copy is shown (keep it the same as the apps' list).
-  var BUILT_IN = ["EG", "LY", "YE", "IQ", "SY", "PK", "BD", "TR", "SO", "ID", "FJ"];
+  var BUILT_IN = ["EG", "SA", "AE", "QA", "KW", "BH", "OM", "YE", "IQ", "SY", "JO", "LB", "PS", "LY", "TN", "DZ", "MA", "MR", "SD", "SO", "DJ", "KM", "TR", "PK", "IN", "BD", "ID", "FJ"];
   // The apps' own names; any other code gets the browser's name.
   var NAMES = {
     EG: ["Egypt", "مصر"], LY: ["Libya", "ليبيا"], YE: ["Yemen", "اليمن"], IQ: ["Iraq", "العراق"],
     SY: ["Syria", "سوريا"], PK: ["Pakistan", "باكستان"], BD: ["Bangladesh", "بنغلاديش"], TR: ["Turkey", "تركيا"],
-    SO: ["Somalia", "الصومال"], ID: ["Indonesia", "إندونيسيا"], FJ: ["Fiji", "فيجي"]
+    SO: ["Somalia", "الصومال"], ID: ["Indonesia", "إندونيسيا"], FJ: ["Fiji", "فيجي"],
+    SA: ["Saudi Arabia", "السعودية"], AE: ["United Arab Emirates", "الإمارات"], QA: ["Qatar", "قطر"], KW: ["Kuwait", "الكويت"],
+    BH: ["Bahrain", "البحرين"], OM: ["Oman", "عُمان"], JO: ["Jordan", "الأردن"], LB: ["Lebanon", "لبنان"],
+    PS: ["Palestine", "فلسطين"], TN: ["Tunisia", "تونس"], DZ: ["Algeria", "الجزائر"], MA: ["Morocco", "المغرب"],
+    MR: ["Mauritania", "موريتانيا"], SD: ["Sudan", "السودان"], DJ: ["Djibouti", "جيبوتي"], KM: ["Comoros", "جزر القمر"],
+    IN: ["India", "الهند"]
   };
   function name(code) {
     if (NAMES[code]) return NAMES[code];
