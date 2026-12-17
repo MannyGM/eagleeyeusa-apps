@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Nidaa Pro is free · أين يكون نداء Pro مجانًا | Eagle Eye USA</title>
-<meta name="description" content="Nidaa Pro is free for US users who install Nidaa before March 11, 2027, and forever free in these countries.">
+<meta name="description" content="Nidaa Pro is free forever for everyone, in every country, who downloads Nidaa before March 11, 2027, and free forever in these countries.">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="../style.css?v=20261107">
 <style>
@@ -36,9 +36,15 @@
   <p class="ar" lang="ar"><strong>أين يكون نداء Pro مجانًا</strong></p>
 
   <div class="card">
-    <h2>United States: early users</h2>
-    <p>Nidaa Pro is free forever for everyone in the US who installs Nidaa before <strong>March 11, 2027</strong>.</p>
-    <p class="ar" lang="ar">نداء Pro مجاني للأبد لكل من في الولايات المتحدة يحمّل نداء قبل <strong>11 مارس 2027</strong>.</p>
+    <h2>Everyone, everywhere: early users</h2>
+    <p>Nidaa Pro is free forever for everyone who downloads Nidaa before <strong>March 11, 2027</strong>, in every country.</p>
+    <p class="ar" lang="ar">نداء Pro مجاني للأبد لكل من يحمّل نداء قبل <strong>11 مارس 2027</strong>، في كل البلدان.</p>
+  </div>
+
+  <div class="card" id="windows" hidden>
+    <h2>Free for everyone during</h2>
+    <p class="ar" lang="ar">مجاني للجميع خلال</p>
+    <ul class="countries" id="window-list"></ul>
   </div>
 
   <div class="card">
@@ -55,7 +61,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 Eagle Eye USA, LLC · Ref <span class="ref">7707716</span></span>
+    <span>© 2026 Eagle Eye USA, LLC · Ref <span class="ref">7707717</span></span>
     <span><a href="https://eagleeyeusa.com">eagleeyeusa.com</a></span>
   </div>
 </footer>
@@ -94,12 +100,35 @@
       ul.appendChild(li);
     });
   }
+  // Rev P127: holiday windows (e.g. Ramadan) from the same file; only ones not over yet are shown. A bad entry is skipped.
+  var MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  function day(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function en(d) { return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); }
+  function ar(d) { return d.getDate() + " " + MONTHS_AR[d.getMonth()] + " " + d.getFullYear(); }
+  function showWindows(ws) {
+    var ul = document.getElementById("window-list"), today = new Date(); today.setHours(0, 0, 0, 0);
+    ul.textContent = "";
+    ws.forEach(function (w) {
+      var a = day(w && w.start), b = day(w && w.end);
+      if (!a || !b || b < a || b < today) return;
+      var li = document.createElement("li"), e = document.createElement("span"), r = document.createElement("span");
+      e.textContent = (w.name_en || "Free days") + ": " + en(a) + " – " + en(b);
+      r.textContent = (w.name_ar || "أيام مجانية") + ": " + ar(a) + " – " + ar(b);
+      r.className = "name-ar";
+      r.lang = "ar";
+      li.appendChild(e);
+      li.appendChild(r);
+      ul.appendChild(li);
+    });
+    document.getElementById("windows").hidden = !ul.children.length;
+  }
   show(BUILT_IN);
   fetch("pro_free_countries.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       var list = j && Array.isArray(j.free) ? j.free.filter(function (c) { return /^[A-Za-z]{2}$/.test(c); }).map(function (c) { return c.toUpperCase(); }) : null;
       if (list && list.length) show(list);
+      showWindows(j && Array.isArray(j.free_windows) ? j.free_windows : []);
     })
     .catch(function () {});
 </script>
